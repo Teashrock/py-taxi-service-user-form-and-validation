@@ -107,6 +107,6 @@ class DriverLicenseUpdateView(LoginRequiredMixin, generic.UpdateView):
 
     def get_success_url(self):
         return reverse(
-            "library:book-detail",
+            "taxi:driver-detail",
             kwargs={"pk": self.object.pk},
         )
