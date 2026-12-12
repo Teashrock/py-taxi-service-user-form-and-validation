@@ -29,13 +29,6 @@ def index(request):
     return render(request, "taxi/index.html", context=context)
 
 
-def get_success_url(self):
-    return reverse(
-        "library:book-detail",
-        kwargs={"pk": self.object.pk},
-    )
-
-
 class ManufacturerListView(LoginRequiredMixin, generic.ListView):
     model = Manufacturer
     context_object_name = "manufacturer_list"
@@ -111,3 +104,9 @@ class DriverDeleteView(LoginRequiredMixin, generic.DeleteView):
 class DriverLicenseUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Driver
     form_class = DriverLicenseUpdateForm
+
+    def get_success_url(self):
+        return reverse(
+            "library:book-detail",
+            kwargs={"pk": self.object.pk},
+        )
